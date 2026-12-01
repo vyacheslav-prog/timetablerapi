@@ -2,6 +2,7 @@ package httpserver
 
 import (
 	"context"
+	"log"
 	"net/http"
 
 	"timetablerapi/overview"
@@ -18,5 +19,8 @@ func handleViewPerformerBoard(s viewPerformerService, w http.ResponseWriter, r *
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	writeResponse(w, []byte(res.Title()))
+	_, resErr := w.Write([]byte(res.Title()))
+	if resErr != nil {
+		log.Print("can not to write a response:", resErr)
+	}
 }
