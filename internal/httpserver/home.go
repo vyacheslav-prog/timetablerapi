@@ -1,10 +1,13 @@
 package httpserver
 
-import "net/http"
+import (
+	"log"
+	"net/http"
+)
 
 func handleHome(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	writeResponse(w, []byte(`
+	_, resErr := w.Write([]byte(`
 {
 	"actions": [
 		{
@@ -22,4 +25,7 @@ func handleHome(w http.ResponseWriter, _ *http.Request) {
 	]
 }
 	`))
+	if resErr != nil {
+		log.Print("can not to write a response:", resErr)
+	}
 }
