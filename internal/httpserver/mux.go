@@ -1,7 +1,6 @@
 package httpserver
 
 import (
-	"log"
 	"net/http"
 
 	"timetablerapi/internal/services"
@@ -25,11 +24,4 @@ func registerHandlers(mux *http.ServeMux, s *services.Services) {
 	mux.HandleFunc("POST /tasks", func(w http.ResponseWriter, r *http.Request) {
 		handleAddTask(s.Registrar, w, r)
 	})
-}
-
-func writeResponse(w http.ResponseWriter, b []byte) {
-	_, respErr := w.Write(b)
-	if respErr != nil {
-		log.Print("can not to write a response:", respErr)
-	}
 }
