@@ -19,7 +19,7 @@ func handleViewPerformerBoard(s viewPerformerService, w http.ResponseWriter, r *
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	_, resErr := w.Write([]byte(res.Title()))
+	_, resErr := w.Write([]byte(`{"id":"` + res.Title() + `"}`))
 	if resErr != nil {
 		log.Print("can not to write a response:", resErr)
 	}

@@ -33,7 +33,7 @@ func handleAddTask(s addTaskService, w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
-	_, resErr := w.Write([]byte(res))
+	_, resErr := w.Write([]byte(`{"id":"` + res + `"}`))
 	if resErr != nil {
 		log.Print("can not to write a response:", resErr)
 	}
