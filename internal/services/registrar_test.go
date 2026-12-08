@@ -1,21 +1,14 @@
 package services
 
 import (
+	"database/sql"
 	"os"
 	"testing"
 )
 
 func TestIdentifiesPerformerForAdding(t *testing.T) {
-	db, err := openDBConnect(os.Getenv("DATABASE_URL"))
-	if err != nil {
-		t.Error("failed open connection to database:", err)
-		return
-	}
-	defer func() {
-		if err = db.Close(); err != nil {
-			t.Error("failed close connection to database:", err)
-		}
-	}()
+	db, closeDB := openDBConnectForTest(t)
+	defer closeDB()
 	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery})
 	if migrErr != nil {
 		t.Error("couldn't migrate for registrar repo:", migrErr)
@@ -42,16 +35,8 @@ func TestIdentifiesPerformerForAdding(t *testing.T) {
 }
 
 func TestIdentifiesTaskWhenIsSaved(t *testing.T) {
-	db, err := openDBConnect(os.Getenv("DATABASE_URL"))
-	if err != nil {
-		t.Error("failed open connection to database:", err)
-		return
-	}
-	defer func() {
-		if err = db.Close(); err != nil {
-			t.Error("failed close connection to database:", err)
-		}
-	}()
+	db, closeDB := openDBConnectForTest(t)
+	defer closeDB()
 	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery})
 	if migrErr != nil {
 		t.Error("couldn't migrate for registrar repo:", migrErr)
@@ -74,5 +59,17 @@ func TestIdentifiesTaskWhenIsSaved(t *testing.T) {
 	scanErr := existsRow.Scan(&ids)
 	if scanErr != nil {
 		t.Error("couldn't check existing for a saved task:", scanErr)
+	}
+}
+
+func openDBConnectForTest(t *testing.T) (*sql.DB, func()) {
+	db, err := openDBConnect(os.Getenv("DATABASE_URL"))
+	if err != nil {
+		t.Fatal("failed open connection to database:", err)
+	}
+	return db, func() {
+		if err = db.Close(); err != nil {
+			t.Error("failed close connection to database:", err)
+		}
 	}
 }
