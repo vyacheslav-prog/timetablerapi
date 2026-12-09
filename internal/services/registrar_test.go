@@ -62,7 +62,9 @@ func TestIdentifiesTaskWhenIsSaved(t *testing.T) {
 	}
 }
 
-func openDBConnectForTest(t *testing.T) (*sql.DB, func()) {
+type closeDBConnectFunc func()
+
+func openDBConnectForTest(t *testing.T) (*sql.DB, closeDBConnectFunc) {
 	db, err := openDBConnect(os.Getenv("DATABASE_URL"))
 	if err != nil {
 		t.Fatal("failed open connection to database:", err)
