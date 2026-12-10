@@ -10,9 +10,9 @@ func TestPlansZeroSlotsForNoPerformers(t *testing.T) {
 }
 
 func TestPlansFirstSlotForSingleTaskAndSinglePerformer(t *testing.T) {
-	p, tasks := newSinglePerformer("06:00-07:00"), newSingleTask("06:00-07:00")
+	p, tasks := newSinglePerformer("06:30-07:00"), newSingleTask("06:30-07:00")
 	result := plan(p, tasks)
-	if len(result) != 1 || result[0].startAt() != "06:00" {
+	if len(result) != 1 || result[0].startAt() != "06:30" {
 		t.Errorf("Result must be a single job for single available performer, actual is [%v]", result)
 	}
 }
