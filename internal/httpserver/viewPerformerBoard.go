@@ -2,6 +2,7 @@ package httpserver
 
 import (
 	"context"
+	"encoding/json"
 	"log"
 	"net/http"
 
@@ -13,13 +14,17 @@ type viewPerformerService interface {
 }
 
 func handleViewPerformerBoard(s viewPerformerService, w http.ResponseWriter, r *http.Request) {
-	_, ovErr := s.ViewPerformerBoard(r.Context(), r.PathValue("boardId"))
+	board, ovErr := s.ViewPerformerBoard(r.Context(), r.PathValue("boardId"))
 	if ovErr != nil {
 		http.Error(w, ovErr.Error(), http.StatusInternalServerError)
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	_, resErr := w.Write([]byte(`{"title":"` + "ok" + `"}`))
+	resErr := json.NewEncoder(w).Encode(struct {
+		Title string `json:"title"`
+	}{
+		Title: board.Title(),
+	})
 	if resErr != nil {
 		log.Print("can not to write a response:", resErr)
 	}
