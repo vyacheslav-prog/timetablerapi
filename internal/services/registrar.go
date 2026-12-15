@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
+	"github.com/twmb/franz-go/pkg/kgo"
 )
 
 const (
@@ -29,6 +30,7 @@ const (
 
 type registrarRepo struct {
 	db *sql.DB
+	kf *kgo.Client
 }
 
 var (
@@ -36,6 +38,10 @@ var (
 )
 
 func (rr registrarRepo) SaveEvent(ctx context.Context, event uint) error {
+	_ = kgo.Record{
+		Key:   []byte("event-key"),
+		Value: []byte("event-value"),
+	}
 	return errSaveEventIsNotImplemented
 }
 
