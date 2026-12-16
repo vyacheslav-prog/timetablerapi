@@ -38,11 +38,11 @@ var (
 )
 
 func (rr registrarRepo) SaveEvent(ctx context.Context, event uint) error {
-	_ = kgo.Record{
+	rec := kgo.Record{
 		Key:   []byte("event-key"),
 		Value: []byte("event-value"),
 	}
-	return errSaveEventIsNotImplemented
+	return rr.kf.ProduceSync(ctx, &rec).FirstErr()
 }
 
 func (rr registrarRepo) SaveAndIdentifyPerformer(ctx context.Context, name string) (string, error) {
