@@ -33,10 +33,6 @@ type registrarRepo struct {
 	kf *kgo.Client
 }
 
-var (
-	errSaveEventIsNotImplemented = fmt.Errorf("event saving is not implemented")
-)
-
 func (rr registrarRepo) SaveEvent(ctx context.Context, event uint) error {
 	rec := kgo.Record{
 		Key:   []byte("event-key"),
