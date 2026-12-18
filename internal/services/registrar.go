@@ -38,7 +38,10 @@ func (rr registrarRepo) SaveEvent(ctx context.Context, event uint) error {
 		Key:   []byte("event-key"),
 		Value: []byte("event-value"),
 	}
-	return rr.kf.ProduceSync(ctx, &rec).FirstErr()
+	if err := rr.kf.ProduceSync(ctx, &rec).FirstErr(); err != nil {
+		return fmt.Errorf("failed for storing an event: %w", err)
+	}
+	return nil
 }
 
 func (rr registrarRepo) SaveAndIdentifyPerformer(ctx context.Context, name string) (string, error) {
