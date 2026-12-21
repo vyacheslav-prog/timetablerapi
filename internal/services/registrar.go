@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strconv"
 
 	"github.com/google/uuid"
 	"github.com/twmb/franz-go/pkg/kgo"
@@ -34,10 +35,9 @@ type registrarRepo struct {
 }
 
 func (rr registrarRepo) SaveEvent(ctx context.Context, event uint) error {
-	rec := kgo.Record{
-		Key:   []byte("event-key"),
-		Value: []byte("event-value"),
-	}
+	var val []byte
+	val = strconv.AppendUint(val, uint64(event), 10)
+	rec := kgo.Record{Value: val}
 	if err := rr.kf.ProduceSync(ctx, &rec).FirstErr(); err != nil {
 		return fmt.Errorf("failed for storing an event: %w", err)
 	}
