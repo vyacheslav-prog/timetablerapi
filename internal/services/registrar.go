@@ -36,7 +36,7 @@ type registrarRepo struct {
 
 func (rr registrarRepo) SaveEvent(ctx context.Context, event uint) error {
 	var val []byte
-	val = strconv.AppendUint(val, uint64(event), 10)
+	val = strconv.AppendUint(val, uint64(event), base10)
 	rec := kgo.Record{Value: val}
 	if err := rr.kf.ProduceSync(ctx, &rec).FirstErr(); err != nil {
 		return fmt.Errorf("failed for storing an event: %w", err)

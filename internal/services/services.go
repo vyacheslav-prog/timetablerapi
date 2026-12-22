@@ -11,6 +11,8 @@ import (
 	"timetablerapi/registrar"
 )
 
+const base10 = 10
+
 type Services struct {
 	Events    EventsLog
 	Overview  overview.Overview
