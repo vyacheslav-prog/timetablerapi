@@ -51,13 +51,13 @@ func NewServices(ctx context.Context) (*Services, error) {
 	if orErr != nil {
 		return nil, orErr
 	}
-	rr, rrErr := newRegistrarRepo(ctx, db, dm)
-	if rrErr != nil {
-		return nil, rrErr
-	}
-	_, kgoErr := newKgoClient(ctx)
+	kf, kgoErr := newKgoClient(ctx)
 	if kgoErr != nil {
 		return nil, fmt.Errorf("%w: %w", errInitServices, kgoErr)
+	}
+	rr, rrErr := newRegistrarRepo(ctx, db, dm, kf)
+	if rrErr != nil {
+		return nil, rrErr
 	}
 	return &Services{
 		EventsLog{},

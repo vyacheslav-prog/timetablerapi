@@ -70,7 +70,7 @@ func (rr registrarRepo) SaveAndIdentifyTask(ctx context.Context, name, from, to 
 	return id, nil
 }
 
-func newRegistrarRepo(ctx context.Context, db *sql.DB, dm *dbMigrate) (*registrarRepo, error) {
+func newRegistrarRepo(ctx context.Context, db *sql.DB, dm *dbMigrate, kf *kgo.Client) (*registrarRepo, error) {
 	err := dm.byScheme(ctx, performersSchema, "performers")
 	if err != nil {
 		return nil, err
@@ -79,5 +79,5 @@ func newRegistrarRepo(ctx context.Context, db *sql.DB, dm *dbMigrate) (*registra
 	if err != nil {
 		return nil, err
 	}
-	return &registrarRepo{db: db}, nil
+	return &registrarRepo{db: db, kf: kf}, nil
 }
