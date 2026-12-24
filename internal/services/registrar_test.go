@@ -9,7 +9,7 @@ import (
 func TestIdentifiesPerformerForAdding(t *testing.T) {
 	db, closeDB := openDBConnectForTest(t)
 	defer closeDB()
-	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery})
+	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, nil)
 	if migrErr != nil {
 		t.Error("couldn't migrate for registrar repo:", migrErr)
 		return
@@ -37,7 +37,7 @@ func TestIdentifiesPerformerForAdding(t *testing.T) {
 func TestIdentifiesTaskWhenIsSaved(t *testing.T) {
 	db, closeDB := openDBConnectForTest(t)
 	defer closeDB()
-	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery})
+	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, nil)
 	if migrErr != nil {
 		t.Error("couldn't migrate for registrar repo:", migrErr)
 		return
