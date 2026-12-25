@@ -4,6 +4,8 @@ import (
 	"database/sql"
 	"os"
 	"testing"
+
+	"github.com/twmb/franz-go/pkg/kgo"
 )
 
 func TestIdentifiesPerformerForAdding(t *testing.T) {
@@ -59,6 +61,17 @@ func TestIdentifiesTaskWhenIsSaved(t *testing.T) {
 	scanErr := existsRow.Scan(&ids)
 	if scanErr != nil {
 		t.Error("couldn't check existing for a saved task:", scanErr)
+	}
+}
+
+func TestSavesEvent(t *testing.T) {
+	db, closeDB := openDBConnectForTest(t)
+	defer closeDB()
+	var client *kgo.Client
+	repo, _ := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, client)
+	err := repo.SaveEvent(t.Context(), uint(111))
+	if err != nil {
+		t.Error("couldn't save for event:", err)
 	}
 }
 
