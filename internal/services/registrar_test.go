@@ -68,7 +68,11 @@ func TestSavesEvent(t *testing.T) {
 	db, closeDB := openDBConnectForTest(t)
 	defer closeDB()
 	var client *kgo.Client
-	repo, _ := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, client)
+	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, client)
+	if migrErr != nil {
+		t.Error("couldn't migrate for registrar repo:", migrErr)
+		return
+	}
 	err := repo.SaveEvent(t.Context(), uint(111))
 	if err != nil {
 		t.Error("couldn't save for event:", err)
