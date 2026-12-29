@@ -13,17 +13,14 @@ func TestIdentifiesPerformerForAdding(t *testing.T) {
 	defer closeDB()
 	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, nil)
 	if migrErr != nil {
-		t.Error("couldn't migrate for registrar repo:", migrErr)
-		return
+		t.Fatal("couldn't migrate for registrar repo:", migrErr)
 	}
 	id, repoErr := repo.SaveAndIdentifyPerformer(t.Context(), "John")
 	if repoErr != nil {
-		t.Error("couldn't identify new performer:", repoErr)
-		return
+		t.Fatal("couldn't identify new performer:", repoErr)
 	}
 	if id == "" {
-		t.Error("identity must be not empty string")
-		return
+		t.Fatal("identity must be not empty string")
 	}
 	existsRow := db.QueryRowContext(t.Context(), "select id from performers where id = $1", id)
 	if rowErr := existsRow.Err(); rowErr != nil {
@@ -41,17 +38,14 @@ func TestIdentifiesTaskWhenIsSaved(t *testing.T) {
 	defer closeDB()
 	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, nil)
 	if migrErr != nil {
-		t.Error("couldn't migrate for registrar repo:", migrErr)
-		return
+		t.Fatal("couldn't migrate for registrar repo:", migrErr)
 	}
 	id, repoErr := repo.SaveAndIdentifyTask(t.Context(), "Do it", "08:00", "08:30")
 	if repoErr != nil {
-		t.Error("couldn't identify new task:", repoErr)
-		return
+		t.Fatal("couldn't identify new task:", repoErr)
 	}
 	if id == "" {
-		t.Error("identity must be not empty string")
-		return
+		t.Fatal("identity must be not empty string")
 	}
 	existsRow := db.QueryRowContext(t.Context(), "select id from tasks where id = $1", id)
 	if rowErr := existsRow.Err(); rowErr != nil {
@@ -70,8 +64,7 @@ func TestSavesEvent(t *testing.T) {
 	var client *kgo.Client
 	repo, migrErr := newRegistrarRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery}, client)
 	if migrErr != nil {
-		t.Error("couldn't migrate for registrar repo:", migrErr)
-		return
+		t.Fatal("couldn't migrate for registrar repo:", migrErr)
 	}
 	err := repo.SaveEvent(t.Context(), uint(111))
 	if err != nil {

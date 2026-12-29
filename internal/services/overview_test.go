@@ -12,8 +12,7 @@ import (
 func TestFetchsNoPerformerBoardForEmptyRequest(t *testing.T) {
 	db, err := openDBConnect(os.Getenv("DATABASE_URL"))
 	if err != nil {
-		t.Error("failed open connection to database:", err)
-		return
+		t.Fatal("failed open connection to database:", err)
 	}
 	defer func() {
 		if err = db.Close(); err != nil {
@@ -22,13 +21,11 @@ func TestFetchsNoPerformerBoardForEmptyRequest(t *testing.T) {
 	}()
 	sut, err := newOverviewRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery})
 	if err != nil {
-		t.Error("failed init overview repo:", err)
-		return
+		t.Fatal("failed init overview repo:", err)
 	}
 	result, err := sut.FetchPerformerBoard(t.Context(), "")
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
-		t.Error("failed fetch performer board:", err)
-		return
+		t.Fatal("failed fetch performer board:", err)
 	}
 	if result != nil {
 		t.Errorf("Result must be nil for empty performer request, actual is [%v]", *result)
@@ -38,8 +35,7 @@ func TestFetchsNoPerformerBoardForEmptyRequest(t *testing.T) {
 func TestFetchsPerformerBoardByIdentity(t *testing.T) {
 	db, err := openDBConnect(os.Getenv("DATABASE_URL"))
 	if err != nil {
-		t.Error("failed open connection to database:", err)
-		return
+		t.Fatal("failed open connection to database:", err)
 	}
 	id, title := "2861ff45-526f-4618-9b7a-09e581cb2113", "my board"
 	defer func() {
@@ -49,16 +45,14 @@ func TestFetchsPerformerBoardByIdentity(t *testing.T) {
 	}()
 	sut, err := newOverviewRepo(t.Context(), db, &dbMigrate{db, countTableByNameQuery})
 	if err != nil {
-		t.Error("failed init overview repo:", err)
-		return
+		t.Fatal("failed init overview repo:", err)
 	}
 	deleteBoard := seedFakePerformerBoard(t, db, id, title)
 	defer deleteBoard()
 	var result *overview.PerformerBoard
 	result, err = sut.FetchPerformerBoard(t.Context(), id)
 	if err != nil {
-		t.Error("Could not fetch a performer board:", err)
-		return
+		t.Fatal("Could not fetch a performer board:", err)
 	}
 	if title != result.Title() {
 		t.Errorf("Result for board fetching must have title [%v], actual board is [%v]", title, result)
